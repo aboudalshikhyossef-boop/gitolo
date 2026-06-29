@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: Default Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Helper functions for validation & security (Attribute-Based Access Control)
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Hardened Schema validation for support ticket creation
+    function isValidTicket(data) {
+      return data.userEmail is string
+          && data.category is string
+          && data.description is string
+          && data.targetTeam == "gitolo.support@gmail.com"
+          && data.status == "open"
+          && data.username is string
+          && data.to == "gitolo.support@gmail.com"
+          && data.message is map
+          && data.message.subject is string
+          && data.message.text is string
+          && data.message.html is string;
+    }
+
+    // 3. Support Tickets Security Rules
+    match /support_tickets/{ticketId} {
+      // Allow creation with strict validation to prevent resource abuse or spam
+      allow create: if isValidTicket(incoming());
+      
+      // Clients are strictly forbidden from reading, listing, updating, or deleting tickets
+      allow read, update, delete: if false;
+    }
+  }
+}

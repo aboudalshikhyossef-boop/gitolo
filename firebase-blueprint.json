@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "A technical support ticket submitted by a user",
+      "type": "object",
+      "properties": {
+        "userEmail": {
+          "type": "string",
+          "description": "Email address of the logged-in user"
+        },
+        "category": {
+          "type": "string",
+          "description": "Selected issue category (bug, login, ui, other)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the issue"
+        },
+        "targetTeam": {
+          "type": "string",
+          "description": "Email metadata tag of the support team routing"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the ticket (open, closed, processing)"
+        },
+        "timestamp": {
+          "type": "object",
+          "description": "Firebase serverTimestamp object"
+        },
+        "username": {
+          "type": "string",
+          "description": "Name of the user submitting the ticket"
+        },
+        "screenshotUrl": {
+          "type": "string",
+          "description": "Optional screenshot or link URL"
+        },
+        "to": {
+          "type": "string",
+          "description": "Destination email for routing"
+        },
+        "message": {
+          "type": "object",
+          "description": "Trigger Email payload containing subject, text, and html",
+          "properties": {
+            "subject": { "type": "string" },
+            "text": { "type": "string" },
+            "html": { "type": "string" }
+          },
+          "required": ["subject", "text", "html"]
+        }
+      },
+      "required": ["userEmail", "category", "description", "targetTeam", "status", "timestamp", "username", "to", "message"]
+    }
+  },
+  "firestore": {
+    "/support_tickets/{ticketId}": {
+      "schema": "SupportTicket",
+      "description": "Direct submissions of technical support requests and bugs"
+    }
+  }
+}

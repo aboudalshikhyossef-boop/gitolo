@@ -1,0 +1,6 @@
+{
+  "name": "GITOLO",
+  "description": "Premium Tech Startup Web App (Mobile-First Responsive)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
